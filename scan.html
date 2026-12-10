@@ -136,21 +136,23 @@
   var choiceColor = {}; TrailCore.CHOICES.forEach(function (c) { choiceColor[c.key] = c.color; });
 
   /* ---------- setup ---------- */
-  var savedRoom = localStorage.getItem('trail-scan-room');
-  $('roomInput').value = savedRoom || TrailSync.makeRoomCode();
-  $('countInput').value = localStorage.getItem('trail-scan-count') || 30;
+  var urlRoom = TrailSync.cleanRoom(new URLSearchParams(location.search).get('room') || '');
+  var savedRoom = null;
+  try { savedRoom = localStorage.getItem('trail-scan-room'); } catch (e) {}
+  $('roomInput').value = urlRoom || savedRoom || '';
+  try { $('countInput').value = localStorage.getItem('trail-scan-count') || 30; } catch (e) {}
   $('modeNote').innerHTML = TrailSync.mode === 'firebase'
-    ? 'Live mode is on. Open <b>display.html</b> on the classroom computer and enter this room code.'
+    ? 'Live mode is on. Point the iPhone Camera app at the QR code on the classroom screen, or type the room code shown there.'
     : 'Same-device mode: Firebase is not set up yet, so the display page must be open in this same browser. See README.md to scan from your phone.';
 
   var sync, state = { scenario: 0, revealed: false, cardCount: 30, responses: {} };
   var cardCount = 30;
 
   $('startBtn').addEventListener('click', function () {
-    var room = TrailSync.cleanRoom($('roomInput').value) || TrailSync.makeRoomCode();
+    var room = TrailSync.cleanRoom($('roomInput').value);
+    if (!room) { showCamErr('Type the room code shown on the classroom screen, or scan its QR code with the iPhone Camera app.'); return; }
     cardCount = Math.max(1, Math.min(TrailCore.MAX_CARDS, parseInt($('countInput').value, 10) || 30));
-    localStorage.setItem('trail-scan-room', room);
-    localStorage.setItem('trail-scan-count', cardCount);
+    try { localStorage.setItem('trail-scan-room', room); localStorage.setItem('trail-scan-count', cardCount); } catch (e) {}
     $('roomBadge').textContent = room;
     $('displayLink').href = 'display.html?room=' + encodeURIComponent(room);
 
@@ -167,7 +169,7 @@
       });
       state = s; render();
     });
-    sync.setState({ cardCount: cardCount });
+    sync.setState({ cardCount: cardCount, scannerJoined: Date.now() });
 
     startCamera();
   });

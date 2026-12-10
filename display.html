@@ -53,8 +53,23 @@
   .controls:hover, .controls:focus-within { opacity: 1; }
   .controls button { font-size: .8em; }
 
-  .join { margin: auto; max-width: 30em; width: calc(100% - 32px); display: grid; gap: 1em; text-align: center; }
-  .join input { font-size: 2em; text-align: center; letter-spacing: .2em; text-transform: uppercase; }
+  .connect {
+    position: fixed; inset: 0; z-index: 5; display: grid; place-items: center;
+    background: rgba(20, 34, 25, .82); padding: 16px;
+  }
+  .connect .card {
+    background: #fff; border-radius: var(--radius); padding: 1.6em 2em; max-width: 34em; width: 100%;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.6em; align-items: center;
+  }
+  .connect .qr { width: 13em; height: 13em; }
+  .connect .qr svg, .connect .qr img { width: 100%; height: 100%; display: block; }
+  .connect h2 { font-size: 1.5em; color: var(--pine); }
+  .connect ol { margin: .6em 0 0; padding-left: 1.2em; line-height: 1.5; }
+  .connect .code { font: 800 1.6em var(--head); letter-spacing: .15em; color: var(--pine); }
+  .connect .warn { color: var(--risky); font-weight: 600; margin: .8em 0 0; }
+  .connect .row { display: flex; gap: .6em; flex-wrap: wrap; margin-top: 1em; }
+  .connect .row button { font-size: .85em; }
+  @media (max-width: 700px) { .connect .card { grid-template-columns: 1fr; justify-items: center; } }
 
   @media (max-width: 700px) {
     .stage { padding: 1.2em 16px; }
@@ -74,13 +89,24 @@
   <span class="status-dot" id="conn" title="Connection"></span>
 </header>
 
-<!-- Join screen -->
-<section class="join panel hidden" id="join">
-  <h2>Join the scanner's room</h2>
-  <p class="muted">Type the room code shown at the top of the scanner phone.</p>
-  <input id="joinInput" maxlength="12" autocomplete="off" aria-label="Room code">
-  <button id="joinBtn" style="justify-content:center">Show scenarios</button>
-  <p class="muted" id="modeNote"></p>
+<!-- Connect-your-phone screen -->
+<section class="connect hidden" id="connect" aria-label="Connect your phone">
+  <div class="card">
+    <div class="qr" id="qr" role="img" aria-label="QR code that opens the scanner on your phone"></div>
+    <div>
+      <h2>Connect your iPhone</h2>
+      <ol>
+        <li>Open the iPhone <b>Camera</b> app and point it at this code.</li>
+        <li>Tap the link that pops up, then tap <b>Start camera</b>.</li>
+      </ol>
+      <p class="muted" style="margin:.8em 0 0">Room code <span class="code" id="codeBig"></span></p>
+      <p class="warn hidden" id="noSync">Live sync is not set up yet, so your phone's scans can't reach this screen. Finish the Firebase step in README.md first.</p>
+      <div class="row">
+        <button class="ghost" id="hideConnect">Hide</button>
+        <button class="ghost" id="newRoom">New room</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Game screen -->
@@ -108,6 +134,7 @@
   <button class="ghost" id="prevBtn" title="Previous (←)">‹ Prev</button>
   <button id="revealBtn" title="Reveal (R)">Reveal</button>
   <button class="ghost" id="nextBtn" title="Next (→)">Next ›</button>
+  <button class="ghost" id="phoneBtn" title="Connect phone (P)">Phone</button>
   <button class="ghost" id="fsBtn" title="Full screen (F)">Full screen</button>
 </div>
 
@@ -115,6 +142,7 @@
 <script src="scenarios.js"></script>
 <script src="lib/trail-core.js"></script>
 <script src="lib/trail-sync.js"></script>
+<script src="lib/qrcode.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -129,24 +157,42 @@
       '<div class="track"><div class="fill" id="fill-' + c.key + '" style="background:' + c.color + '"></div></div>' +
       '<span class="num" id="num-' + c.key + '">0</span></div>';
   }).join('');
-  $('modeNote').textContent = TrailSync.mode === 'firebase' ? '' :
-    'Same-device mode: the scanner must be open in this same browser.';
+  $('noSync').classList.toggle('hidden', TrailSync.mode === 'firebase');
 
+  /* This screen owns the room: it picks a code, keeps it across refreshes,
+     and shows a QR code that opens the scanner already in this room. */
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function stored(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   var params = new URLSearchParams(location.search);
-  var room = TrailSync.cleanRoom(params.get('room') || '');
-  if (room) start(room); else { $('join').classList.remove('hidden'); $('joinInput').focus(); }
+  var room = TrailSync.cleanRoom(params.get('room') || stored('trail-display-room') || '') || TrailSync.makeRoomCode();
+  store('trail-display-room', room);
+  history.replaceState(null, '', '?room=' + room);
+  var openedAt = Date.now(), connectDismissed = false;
 
-  $('joinBtn').addEventListener('click', join);
-  $('joinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') join(); });
-  function join() {
-    var r = TrailSync.cleanRoom($('joinInput').value);
-    if (!r) return;
-    history.replaceState(null, '', '?room=' + r);
-    start(r);
+  function scannerURL(r) {
+    return new URL('scan.html?room=' + encodeURIComponent(r), location.href).href;
   }
+  function showConnect(show) {
+    $('connect').classList.toggle('hidden', !show);
+    if (!show) return;
+    $('codeBig').textContent = room;
+    var qr = qrcode(0, 'M');
+    qr.addData(scannerURL(room));
+    qr.make();
+    $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  }
+  $('hideConnect').addEventListener('click', function () { connectDismissed = true; showConnect(false); });
+  $('phoneBtn').addEventListener('click', function () { showConnect(true); });
+  $('newRoom').addEventListener('click', function () {
+    if (!confirm('Start a new room? Your phone will need to scan the new code.')) return;
+    store('trail-display-room', null);
+    location.href = location.pathname;
+  });
+
+  start(room);
+  showConnect(true);
 
   function start(r) {
-    $('join').classList.add('hidden');
     $('stage').classList.remove('hidden');
     $('controls').classList.remove('hidden');
     $('respCount').classList.remove('hidden');
@@ -156,7 +202,12 @@
       $('conn').classList.toggle('on', ok);
       $('conn').title = ok ? 'Connected' : ('Not connected' + (msg ? ': ' + msg : ''));
     });
-    sync.onState(function (s) { state = s; render(); });
+    sync.onState(function (s) {
+      state = s;
+      // Close the QR screen on its own once a phone joins
+      if (s.scannerJoined && s.scannerJoined > openedAt - 5000 && !connectDismissed && !$('connect').classList.contains('hidden')) showConnect(false);
+      render();
+    });
   }
 
   var builtFor = 0, lastKey = '';
@@ -221,6 +272,8 @@
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
     else if (e.key === 'r' || e.key === 'R' || e.key === ' ') { e.preventDefault(); toggleReveal(); }
     else if (e.key === 'f' || e.key === 'F') fullscreen();
+    else if (e.key === 'p' || e.key === 'P') showConnect($('connect').classList.contains('hidden'));
+    else if (e.key === 'Escape') showConnect(false);
   });
 })();
 </script>

@@ -66,14 +66,17 @@ Until this is done, the scanner and display must run in the **same browser** (fo
 
 **What gets stored:** only the room code, card numbers, and each card's choice. No student names or other personal data are stored. Anyone with a room code could view or change that room, so use a fresh code for each class. Old rooms can be deleted in the Realtime Database's **Data** tab.
 
-## 4. Running a round
+## 4. Running a round (iPhone scans, PC displays)
 
-1. Open `display.html` on the classroom screen.
-2. Open `scan.html` on your phone, set the number of cards in use, and tap **Start camera**. Enter the room code shown on the phone into the display (or use the **Open display** link).
-3. Students discuss, turn their card to their judgment, and hold it up.
-4. Sweep the phone slowly across the room. Cards turn solid on the phone once captured, and the matching number lights up on the display, without showing the choice.
-5. Tap **Reveal on display** (or press **R** or the space bar on the display computer).
-6. Use **›** or the right arrow key for the next scenario.
+1. On the PC, open the site and click **Open the display**. It shows a QR code and a room code.
+2. On the iPhone, open the **Camera** app, point it at the QR code, and tap the link that pops up. The scanner opens already in the right room.
+3. Set the number of cards in use and tap **Start camera**. The QR code closes on the PC once the phone joins. Press **P** or click **Phone** on the PC to show it again.
+4. Students discuss, turn their card to their judgment, and hold it up.
+5. Sweep the phone slowly across the room. Cards turn solid on the phone once captured, and the matching number lights up on the PC, without showing the choice.
+6. Tap **Reveal on display** on the phone (or press **R** or the space bar on the PC).
+7. Use **›** on the phone or the right arrow key on the PC for the next scenario.
+
+The PC keeps the same room code until you click **New room**, so a refresh doesn't break the connection.
 
 A student who changes their mind can turn their card and be rescanned; the latest scan counts. **Clear this round** wipes the current scenario's responses.
 
