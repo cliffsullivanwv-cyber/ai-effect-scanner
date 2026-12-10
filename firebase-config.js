@@ -1,14 +1,22 @@
 /* ------------------------------------------------------------------
    Firebase settings for the AI Effect in Education scanner.
 
-   Until you fill this in, the game runs in "same device" mode:
+   (Filled in.) If this is ever set back to null, the game runs in "same device" mode:
    the scanner and the display page must be open in the same browser
    (for example, a laptop with a webcam that's also on the projector).
 
    To scan with your phone and show results on the classroom screen,
    follow the steps in README.md, then paste your web app config below.
    ------------------------------------------------------------------ */
-window.TRAIL_FIREBASE_CONFIG = null;
+window.TRAIL_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCNZsxv-D1LWmAIpWd9fT9RnHmsAdPE3G8",
+  authDomain: "ai-effect-scanner.firebaseapp.com",
+  databaseURL: "https://ai-effect-scanner-default-rtdb.firebaseio.com",
+  projectId: "ai-effect-scanner",
+  storageBucket: "ai-effect-scanner.firebasestorage.app",
+  messagingSenderId: "302415867463",
+  appId: "1:302415867463:web:2ac3e48f231320cd21cb62"
+};
 
 /* Example of what it looks like once filled in:
 
