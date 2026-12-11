@@ -5,7 +5,7 @@ A Plickers-style response system for the AI Effect in Education game. Students h
 | Page | Where it runs | What it does |
 |---|---|---|
 | `index.html` | Anywhere | Home page with links and how-to |
-| `cards.html` | Any computer | Prints numbered cards (up to 60) |
+| `cards.html` | Any computer | Prints numbered cards (up to 100) |
 | `display.html` | Classroom screen | Scenario, who has answered, the reveal |
 | `scan.html` | Teacher phone | Camera scanner and round controls |
 
@@ -90,7 +90,7 @@ A student who changes their mind can turn their card and be rescanned; the lates
 ## Files in `lib/`
 
 - `aruco.js`, `cv.js`: js-aruco2 marker detection (MIT license, see `LICENSE.txt`)
-- `trail-dictionary.js`: the 60 card codes, chosen so no two codes are confusable in any rotation
+- `trail-dictionary.js`: the 100 card codes (1–60 unchanged from the first version), chosen so no two codes are confusable in any rotation
 - `trail-core.js`: card edge to answer mapping, shared by all pages
 - `trail-sync.js`: Firebase live sync, with same-browser fallback
 - `trail.css`: shared styles

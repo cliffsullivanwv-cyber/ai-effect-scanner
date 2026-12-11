@@ -53,6 +53,10 @@
   .controls:hover, .controls:focus-within { opacity: 1; }
   .controls button { font-size: .8em; }
 
+  .netwarn {
+    background: #fbe9e6; color: var(--risky); border-bottom: 2px solid var(--risky);
+    padding: .5em 1.6em; font-weight: 600;
+  }
   .connect {
     position: fixed; inset: 0; z-index: 5; display: grid; place-items: center;
     background: rgba(20, 34, 25, .82); padding: 16px;
@@ -88,6 +92,8 @@
   <span class="badge" id="roomBadge"></span>
   <span class="status-dot" id="conn" title="Connection"></span>
 </header>
+
+<div class="netwarn hidden" id="netWarn" role="alert">Can't reach live sync, so phone answers won't appear here. Check the internet connection. A school network filter may be blocking firebaseio.com.</div>
 
 <!-- Connect-your-phone screen -->
 <section class="connect hidden" id="connect" aria-label="Connect your phone">
@@ -198,6 +204,8 @@
     $('respCount').classList.remove('hidden');
     $('roomBadge').textContent = 'Room ' + r;
     sync = TrailSync.connect(r);
+    TrailSync.watchHealth(sync, $('netWarn'));
+    setTimeout(render, 0); // show the scenario right away, even before sync connects
     sync.onConnection(function (ok, msg) {
       $('conn').classList.toggle('on', ok);
       $('conn').title = ok ? 'Connected' : ('Not connected' + (msg ? ': ' + msg : ''));

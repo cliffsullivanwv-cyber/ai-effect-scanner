@@ -76,7 +76,7 @@
         <input id="roomInput" autocomplete="off" autocapitalize="characters" maxlength="12">
       </label>
       <label>Cards in use
-        <input id="countInput" type="number" min="1" max="60" value="30" inputmode="numeric">
+        <input id="countInput" type="number" min="1" max="100" value="30" inputmode="numeric">
       </label>
     </div>
     <p class="mode muted" id="modeNote"></p>
@@ -98,6 +98,8 @@
       <div class="hint">Sweep slowly across the room. Cards turn solid when captured.</div>
       <div class="paused hidden" id="pausedMsg">Tap Resume to keep scanning</div>
     </div>
+
+    <p class="err hidden" id="netWarn" role="alert" style="margin:0">Can't reach live sync, so scans won't reach the classroom screen. Check this phone's internet connection.</p>
 
     <div class="panel tally">
       <div class="big" id="scanned">0<span>/30</span></div>
@@ -157,6 +159,7 @@
     $('displayLink').href = 'display.html?room=' + encodeURIComponent(room);
 
     sync = TrailSync.connect(room);
+    TrailSync.watchHealth(sync, $('netWarn'));
     sync.onConnection(function (ok, msg) {
       $('conn').classList.toggle('on', ok);
       $('conn').title = ok ? 'Connected' : ('Not connected' + (msg ? ': ' + msg : ''));
