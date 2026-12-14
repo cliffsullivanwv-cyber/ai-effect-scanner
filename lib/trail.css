@@ -48,6 +48,7 @@ body {
 h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height: 1.1; letter-spacing: .005em; }
 a { color: var(--navy-2); }
 b, strong { font-weight: 800; }
+img { max-width: 100%; height: auto; } /* never stretch Gus: keep every picture's own shape */
 
 /* Chunky pill buttons, like the "Explore. Discover. Innovate." banner */
 button, .btn {
