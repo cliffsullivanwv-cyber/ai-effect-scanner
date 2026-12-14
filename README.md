@@ -73,7 +73,7 @@ Until this is done, the scanner and display must run in the **same browser** (fo
 3. Set the number of cards in use and tap **Start camera**. The QR code closes on the PC once the phone joins. Press **P** or click **Phone** on the PC to show it again.
 4. Students discuss, turn their card to their judgment, and hold it up.
 5. Sweep the phone slowly across the room. Cards turn solid on the phone once captured, and the matching number lights up on the PC, without showing the choice.
-6. Tap **Reveal on display** on the phone (or press **R** or the space bar on the PC).
+6. Tap **Reveal results** on the phone (or press **R** or the space bar on the PC).
 7. Use **›** on the phone or the right arrow key on the PC for the next scenario.
 
 The PC keeps the same room code until you click **New room**, so a refresh doesn't break the connection.
@@ -86,6 +86,10 @@ A student who changes their mind can turn their card and be rescanned; the lates
 - Ask students to hold cards flat and still, with fingers off the code.
 - Back-of-room cards read best when the phone is held steady for a second rather than swept quickly.
 - Screen glare or backlighting from windows makes codes harder to read.
+
+## Look and feel
+
+The site uses the Gus the Trailbot theme. Gus's poses are in `img/` (cut from the Gus character sheet). The fonts (Lilita One and Nunito, SIL Open Font License) are in `lib/fonts/`, so they load even where Google Fonts is blocked.
 
 ## Files in `lib/`
 

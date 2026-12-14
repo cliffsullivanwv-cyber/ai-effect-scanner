@@ -3,57 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3d2b">
+<meta name="theme-color" content="#0e2a5a">
 <title>Trail Scanner</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/gus-head.png">
 <link rel="stylesheet" href="lib/trail.css">
 <style>
   body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
   main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 16px 28px; display: grid; gap: 12px; align-content: start; }
 
-  .setup { display: grid; gap: 14px; }
-  .setup label { display: grid; gap: 6px; font-weight: 600; }
+  .setup { display: grid; gap: 14px; position: relative; overflow: hidden; }
+  .setup .hello { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+  .setup .hello h2 { font-size: 1.6rem; color: var(--navy); }
+  .setup .hello p { margin: .3em 0 0; color: var(--muted); }
+  .setup .hello img { width: 112px; height: auto; display: block; margin: -6px -6px -14px 0; }
+  .setup #startBtn { justify-content: center; font-size: 1.15rem; padding: .75em 1.2em; }
+  .setup label { display: grid; gap: 6px; font-weight: 800; color: var(--navy); }
   .setup .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .setup input { width: 100%; }
-  .setup .mode { font-size: .95rem; }
-  .err { color: var(--risky); font-weight: 600; }
+  .setup .mode { font-size: .95rem; margin: 0; }
+  .err { color: var(--risky); font-weight: 800; }
 
   .scenario-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
   .scenario-bar button { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 1.3rem; }
   .scenario-bar .what { text-align: center; min-width: 0; }
-  .scenario-bar .what small { display: block; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
-  .scenario-bar .what b { display: block; font-family: var(--head); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scenario-bar .what small { display: block; color: var(--sky); font-weight: 900; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
+  .scenario-bar .what b { display: block; font-family: var(--head); font-weight: 400; font-size: 1.1rem; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .cam { position: relative; background: #0d140f; border-radius: var(--radius); overflow: hidden; }
+  .cam { position: relative; background: #08193a; border-radius: var(--radius); overflow: hidden; border: 3px solid var(--navy); box-shadow: 0 4px 0 var(--gold); }
   .cam video, .cam canvas { display: block; width: 100%; height: auto; }
   .cam canvas { position: absolute; inset: 0; height: 100%; }
   .cam .hint {
     position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px;
-    background: linear-gradient(transparent, rgba(0,0,0,.65)); color: #fff; font-size: .9rem;
+    background: linear-gradient(transparent, rgba(8,25,58,.8)); color: #fff; font-size: .9rem; font-weight: 700;
   }
   .cam .paused {
     position: absolute; inset: 0; display: grid; place-items: center;
-    background: rgba(13,20,15,.75); color: #fff; font-weight: 700; font-size: 1.2rem;
+    background: rgba(8,25,58,.8); color: #fff; font: 400 1.4rem var(--head);
   }
 
   .tally { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
-  .tally .big { font: 800 2.2rem var(--head); line-height: 1; }
+  .tally .big { font: 400 2.6rem var(--head); line-height: 1; color: var(--navy); }
   .tally .big span { font-size: 1.1rem; color: var(--muted); }
   .tally .counts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .95rem; }
 
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .actions button { justify-content: center; }
-  .actions .reveal.on { background: var(--caution); border-color: var(--caution); }
+  .actions .reveal.on { background: var(--gold); border-color: var(--navy); color: var(--navy); box-shadow: 0 3px 0 var(--navy); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
   .grid div {
     height: 40px; border-radius: 8px; display: grid; place-items: center;
-    font-weight: 700; background: var(--paper-2); color: var(--muted); border: 2px solid transparent;
+    font-weight: 900; background: #fff; color: var(--blank); border: 2px solid var(--line);
   }
-  .grid div.trail { background: var(--trail); color: #fff; }
-  .grid div.caution { background: var(--caution); color: #fff; }
-  .grid div.risky { background: var(--risky); color: #fff; }
-  .grid div.flash { border-color: #fff; box-shadow: 0 0 0 3px var(--ink); }
-  .grid.private div.trail, .grid.private div.caution, .grid.private div.risky { background: var(--pine-2); }
+  .grid div.trail { background: var(--trail); border-color: var(--trail); color: #fff; }
+  .grid div.caution { background: var(--caution); border-color: var(--caution); color: var(--navy); }
+  .grid div.risky { background: var(--risky); border-color: var(--risky); color: #fff; }
+  .grid div.flash { border-color: var(--navy); box-shadow: 0 0 0 3px var(--gold); }
+  .grid.private div.trail, .grid.private div.caution, .grid.private div.risky { background: var(--navy); border-color: var(--navy); color: #fff; }
 
   .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
   .footer-row label { display: inline-flex; gap: 6px; align-items: center; }
@@ -61,7 +68,7 @@
 </head>
 <body>
 <header class="topbar">
-  <h1>Trail Scanner</h1>
+  <a class="brandmark" href="index.html"><img src="img/gus-head.png" alt="" width="80" height="80"><h1><span class="accent">Trail</span> Scanner</h1></a>
   <span class="spacer"></span>
   <span class="badge" id="roomBadge" title="Room code">—</span>
   <span class="status-dot" id="conn" title="Connection"></span>
@@ -70,7 +77,13 @@
 <main>
   <!-- Step 1: setup -->
   <section class="panel setup" id="setup">
-    <h2>Set up this round</h2>
+    <div class="hello">
+      <div>
+        <h2>Ready to scan?</h2>
+        <p>Gus will read every card he can see.</p>
+      </div>
+      <img src="img/gus-laptop.webp" alt="" width="340" height="333">
+    </div>
     <div class="row">
       <label>Room code
         <input id="roomInput" autocomplete="off" autocapitalize="characters" maxlength="12">
@@ -107,7 +120,7 @@
     </div>
 
     <div class="actions">
-      <button class="reveal" id="revealBtn">Reveal on display</button>
+      <button class="reveal" id="revealBtn">Reveal results</button>
       <button class="ghost" id="pauseBtn">Pause</button>
       <button class="ghost" id="clearBtn">Clear this round</button>
       <a class="btn ghost" id="displayLink" target="_blank" rel="noopener" style="justify-content:center">Open display</a>
@@ -330,7 +343,7 @@
     $('prevBtn').disabled = state.scenario <= 0;
     $('nextBtn').disabled = state.scenario >= scenarios.length - 1;
     $('revealBtn').classList.toggle('on', state.revealed);
-    $('revealBtn').textContent = state.revealed ? 'Hide results' : 'Reveal on display';
+    $('revealBtn').textContent = state.revealed ? 'Hide results' : 'Reveal results';
 
     var mine = current();
     var tally = TrailCore.tally(mine, cardCount);

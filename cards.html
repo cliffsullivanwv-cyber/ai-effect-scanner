@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trail Cards Printer</title>
+<link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="lib/trail.css">
 <style>
   .controls { max-width: 900px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
   .controls .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
-  .controls label { display: grid; gap: 6px; font-weight: 600; }
+  .controls label { display: grid; gap: 6px; font-weight: 800; color: var(--navy); }
+  .intro { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+  .intro img { width: 96px; height: auto; display: block; }
+  .intro h2 { font-size: 1.7rem; color: var(--navy); }
+  .intro p { margin: .3em 0 0; color: var(--muted); }
   .controls input[type=number] { width: 7em; }
   .tips { margin: 0; padding-left: 1.2em; line-height: 1.5; }
   .legend { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -43,22 +48,22 @@
     height: calc(var(--c) * .1);
     margin-top: calc(var(--c) * -.05);
     display: flex; align-items: center; justify-content: center; gap: .5em;
-    font: 700 calc(var(--c) * .042) var(--body);
+    font: 900 calc(var(--c) * .042) var(--body); color: #0e2a5a;
     letter-spacing: .02em; white-space: nowrap;
   }
-  .side .sw { width: .8em; height: .8em; border-radius: 3px; flex: none; }
+  .side .sw { width: .8em; height: .8em; border-radius: 50%; flex: none; }
   /* Each label faces outward, so it reads upright when that edge is held at the top */
   .side.top    { transform: translateY(calc(var(--c) * -.44)); }
   .side.right  { transform: rotate(90deg)  translateY(calc(var(--c) * -.44)); }
   .side.bottom { transform: rotate(180deg) translateY(calc(var(--c) * -.44)); }
   .num {
-    position: absolute; font: 800 calc(var(--c) * .035) var(--head); color: #333;
+    position: absolute; font: 400 calc(var(--c) * .04) var(--head); color: #0e2a5a;
   }
   .num.tl { left: calc(var(--c) * .03); top: calc(var(--c) * .025); }
   .num.br { right: calc(var(--c) * .03); bottom: calc(var(--c) * .025); transform: rotate(180deg); }
   .brand {
     position: absolute; right: calc(var(--c) * .03); top: calc(var(--c) * .03);
-    font: 600 calc(var(--c) * .02) var(--body); color: #777; letter-spacing: .06em; text-transform: uppercase;
+    font: 900 calc(var(--c) * .02) var(--body); color: #4f6587; letter-spacing: .08em; text-transform: uppercase;
   }
 
   @page { size: letter portrait; margin: 0; }
@@ -77,12 +82,19 @@
 </head>
 <body>
 <header class="topbar">
-  <h1>The AI Trail Game · Card Printer</h1>
+  <a class="brandmark" href="index.html"><img src="img/gus-head.png" alt="" width="80" height="80"><h1>The AI <span class="accent">Trail</span> Game</h1></a>
   <span class="spacer"></span>
-  <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="index.html">Home</a>
+  <a class="btn gold" href="index.html">Home</a>
 </header>
 
 <section class="controls">
+  <div class="intro">
+    <img src="img/gus-hike.webp" alt="" width="320" height="369">
+    <div>
+      <h2>Print the trail cards</h2>
+      <p>One card per student. The edge they hold at the top is their path.</p>
+    </div>
+  </div>
   <div class="panel">
     <div class="row">
       <label>Number of cards

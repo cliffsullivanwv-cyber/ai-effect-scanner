@@ -1,84 +1,121 @@
-/* The AI Trail Game — shared look for the screen pages */
-@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap');
+/* The AI Trail Game — shared look for the screen pages (Gus the Trailbot theme) */
+/* Fonts ship with the site (SIL Open Font License), so school web filters can't block them */
+@font-face { font-family: 'Lilita One'; src: url('fonts/lilita-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito-italic.woff2') format('woff2'); font-weight: 200 1000; font-style: italic; font-display: swap; }
 
 :root {
-  --pine: #1f3d2b;
-  --pine-2: #2b5239;
-  --paper: #f4efe4;
-  --paper-2: #e9e1d0;
-  --ink: #1c1f1a;
-  --muted: #5d6458;
-  --line: #cfc5b0;
-  --trail: #2f7d4f;
-  --caution: #c88a12;
-  --risky: #b23a2e;
-  --blank: #8b8f86;
-  --radius: 14px;
-  --head: 'Bitter', Georgia, serif;
-  --body: 'Source Sans 3', system-ui, -apple-system, Segoe UI, sans-serif;
+  /* Gus palette: summit navy, sky blue, trail gold */
+  --navy: #0e2a5a;
+  --navy-2: #1b4a8c;
+  --sky: #2f8fe6;
+  --sky-2: #7cc0f7;
+  --sky-soft: #e6f2fd;
+  --gold: #f6b70f;
+  --gold-deep: #d99800;
+  --white: #ffffff;
+
+  /* older names, kept so every page picks up the new palette */
+  --pine: var(--navy);
+  --pine-2: var(--navy-2);
+  --paper: #f3f8fe;
+  --paper-2: #dcebfa;
+  --ink: #0e2a5a;
+  --muted: #4f6587;
+  --line: #c4dbf2;
+
+  --trail: #24995a;
+  --caution: #eea400;
+  --risky: #d9412f;
+  --blank: #8fa2bd;
+
+  --radius: 18px;
+  --head: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow: 0 6px 18px rgba(14, 42, 90, .10);
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   font-family: var(--body);
+  font-weight: 600;
   color: var(--ink);
   background: var(--paper);
+  font-synthesis: none; /* Lilita One has one weight: never fake-bold it */
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.15; }
-a { color: var(--pine-2); }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height: 1.1; letter-spacing: .005em; }
+a { color: var(--navy-2); }
+b, strong { font-weight: 800; }
 
+/* Chunky pill buttons, like the "Explore. Discover. Innovate." banner */
 button, .btn {
-  font: 600 1rem var(--body);
-  border: 2px solid var(--pine);
-  background: var(--pine);
+  font: 800 1rem var(--body);
+  border: 2px solid var(--navy);
+  background: var(--navy);
   color: #fff;
-  padding: .6em 1.1em;
+  padding: .6em 1.2em;
   border-radius: 999px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex; align-items: center; gap: .4em;
+  box-shadow: 0 3px 0 var(--gold-deep);
+  transition: transform .08s, box-shadow .08s;
   touch-action: manipulation;
 }
-button.ghost, .btn.ghost { background: transparent; color: var(--pine); }
-button:disabled { opacity: .45; cursor: default; }
+button:active:not(:disabled), .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-deep); }
+button.ghost, .btn.ghost { background: #fff; color: var(--navy); box-shadow: 0 3px 0 var(--line); }
+button.gold, .btn.gold { background: var(--gold); border-color: var(--navy); color: var(--navy); box-shadow: 0 3px 0 var(--navy); }
+button:disabled { opacity: .4; cursor: default; box-shadow: none; }
 button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 3px solid var(--caution); outline-offset: 2px;
+  outline: 3px solid var(--gold); outline-offset: 2px;
 }
 
 input, select {
-  font: 1rem var(--body);
+  font: 700 1rem var(--body);
   padding: .55em .7em;
   border: 2px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   color: var(--ink);
 }
 
-.chip { display: inline-flex; align-items: center; gap: .35em; font-weight: 600; }
-.chip::before { content: ''; width: .8em; height: .8em; border-radius: 3px; background: currentColor; }
+.chip { display: inline-flex; align-items: center; gap: .4em; font-weight: 800; }
+.chip::before { content: ''; width: .8em; height: .8em; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px currentColor; }
 .c-trail { color: var(--trail); }
-.c-caution { color: var(--caution); }
+.c-caution { color: #c98a00; }
 .c-risky { color: var(--risky); }
 
+/* Navy top bar with a gold trail underneath */
 .topbar {
-  background: var(--pine); color: #fff;
+  background: var(--navy); color: #fff;
   display: flex; align-items: center; gap: 12px;
-  padding: 12px 16px;
+  padding: 10px 16px;
+  border-bottom: 4px solid var(--gold);
 }
-.topbar h1 { font-size: 1.15rem; letter-spacing: .01em; }
+.topbar h1 { font-size: 1.3rem; }
 .topbar .spacer { flex: 1; }
+.brandmark { display: inline-flex; align-items: center; gap: .5em; color: inherit; text-decoration: none; }
+.brandmark img { width: 2.1em; height: 2.1em; display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,.25)); }
+.brandmark .accent { color: var(--gold); }
 .badge {
-  font: 700 .85rem var(--body); letter-spacing: .08em; text-transform: uppercase;
-  background: rgba(255,255,255,.14); padding: .3em .7em; border-radius: 999px;
+  font: 800 .85rem var(--body); letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(255,255,255,.12); border: 1.5px solid rgba(246,183,15,.7);
+  padding: .25em .75em; border-radius: 999px;
 }
-.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blank); display: inline-block; }
-.status-dot.on { background: #6fd18f; }
+.status-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--blank); display: inline-block; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.status-dot.on { background: #46d68a; box-shadow: 0 0 0 2px rgba(70,214,138,.35), 0 0 10px #46d68a; }
 
 .panel {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px;
+  background: #fff; border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow);
 }
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
+
+/* Circuit-trace decoration from the Gus art, drawn in CSS-friendly SVG */
+.circuits {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90' fill='none' stroke='%237cc0f7' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 14h70l14 14h60'/%3E%3Ccircle cx='158' cy='28' r='6'/%3E%3Cpath d='M30 46h90l12 12h70'/%3E%3Ccircle cx='208' cy='58' r='6'/%3E%3Cpath d='M60 78h120'/%3E%3Ccircle cx='186' cy='78' r='6'/%3E%3Ccircle cx='8' cy='14' r='0'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
