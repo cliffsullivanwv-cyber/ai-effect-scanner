@@ -1,6 +1,6 @@
-# AI Effect in Education: Card Scanner
+# The AI Trail Game: Card Scanner
 
-A Plickers-style response system for the AI Effect in Education game. Students hold up a printed card with their judgment on top. One phone scans the room, and the classroom screen shows who has answered and then how the class split.
+A Plickers-style response system for The AI Trail Game. Students hold up a printed card with their judgment on top. One phone scans the room, and the classroom screen shows who has answered and then how the class split.
 
 | Page | Where it runs | What it does |
 |---|---|---|

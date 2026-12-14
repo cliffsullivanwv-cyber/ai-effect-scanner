@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   AI Effect in Education scenario cards, in the order from the
+   The AI Trail Game scenario cards, in the order from the
    printed card deck.
 
    Each scenario needs "text". A "title" is optional: if you add one,

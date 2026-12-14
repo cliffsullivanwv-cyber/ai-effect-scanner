@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Firebase settings for the AI Effect in Education scanner.
+   Firebase settings for The AI Trail Game scanner.
 
    (Filled in.) If this is ever set back to null, the game runs in "same device" mode:
    the scanner and the display page must be open in the same browser
