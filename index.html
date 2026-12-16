@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The AI Trail Game</title>
 <link rel="icon" href="img/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e2a5a">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI Trail Game">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="lib/trail.css">
 <style>
   body { background: #fff; }
@@ -78,6 +85,25 @@
   .paths { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: .9em 0 0; }
   .mode { font-weight: 800; margin: .9em 0 0; color: var(--navy-2); }
 
+  .getapp {
+    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+    background: var(--navy); color: #fff; border: 3px solid var(--gold); border-radius: var(--radius);
+    padding: 20px 24px; box-shadow: 0 5px 0 rgba(14,42,90,.18);
+  }
+  .getapp img.appicon { width: 92px; height: 92px; display: block; border-radius: 22px; }
+  .getapp h2 { font-size: 1.6rem; }
+  .getapp h2 .free { color: var(--gold); }
+  .getapp p, .getapp ol { margin: .45em 0 0; line-height: 1.55; }
+  .getapp ol { padding-left: 1.25em; }
+  .getapp .share {
+    display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.15em;
+    background: currentColor; -webkit-mask: var(--share) center/contain no-repeat; mask: var(--share) center/contain no-repeat;
+    --share: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5'/%3E%3Cpath d='M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'/%3E%3C/svg%3E");
+  }
+  .getapp b { color: var(--gold); }
+  .getapp button { margin-top: .8em; }
+  @media (max-width: 560px) { .getapp { grid-template-columns: 1fr; text-align: left; } .getapp img.appicon { width: 72px; height: 72px; } }
+
   footer { text-align: center; color: var(--muted); padding: 0 16px 32px; font-size: .95rem; }
 
   @media (max-width: 760px) {
@@ -136,6 +162,31 @@
     </a>
   </div>
 
+  <section class="getapp" id="getApp" aria-labelledby="getAppTitle">
+    <img class="appicon" src="img/icon-192.png" alt="" width="192" height="192">
+    <div>
+      <h2 id="getAppTitle">Get the app <span class="free">· free</span></h2>
+      <div id="appIos" class="hidden">
+        <ol>
+          <li>Tap the <b>Share</b> button <span class="share" aria-hidden="true"></span> at the bottom of Safari.</li>
+          <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+        </ol>
+        <p>Gus shows up on your home screen and opens full screen, like any app.</p>
+      </div>
+      <div id="appIosOther" class="hidden">
+        <p>Open <b>aitrailgame.com</b> in <b>Safari</b>, tap <b>Share</b> <span class="share" aria-hidden="true"></span>, then <b>Add to Home Screen</b>.</p>
+      </div>
+      <div id="appAndroid" class="hidden">
+        <p>In Chrome, open the <b>⋮</b> menu and choose <b>Install app</b> (or <b>Add to Home screen</b>). Gus shows up with your other apps.</p>
+      </div>
+      <div id="appDesktop" class="hidden">
+        <p>On a computer, click the install icon at the right end of the address bar in Chrome or Edge.</p>
+        <p>On iPhone: in Safari, tap <b>Share</b> <span class="share" aria-hidden="true"></span> → <b>Add to Home Screen</b>. On Android: Chrome <b>⋮</b> menu → <b>Install app</b>.</p>
+      </div>
+      <button class="gold hidden" id="installBtn">Install the app</button>
+    </div>
+  </section>
+
   <section class="how">
     <div>
       <h2>How a round works</h2>
@@ -165,5 +216,6 @@
     ? 'Live mode is on: scan on your phone, show results on any screen.'
     : 'Same-device mode: the scanner and display must run in one browser until Firebase is set up (see README).';
 </script>
+<script src="lib/app.js"></script>
 </body>
 </html>

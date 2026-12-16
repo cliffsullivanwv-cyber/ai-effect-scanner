@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e2a5a">
 <title>Trail Scanner</title>
 <link rel="icon" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/gus-head.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e2a5a">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI Trail Game">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="lib/trail.css">
 <style>
   body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -369,5 +374,6 @@
   setInterval(function () { if (!$('play').classList.contains('hidden')) render(); }, 400);
 })();
 </script>
+<script src="lib/app.js"></script>
 </body>
 </html>

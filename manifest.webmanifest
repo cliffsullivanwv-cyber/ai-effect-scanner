@@ -1,0 +1,23 @@
+{
+  "name": "The AI Trail Game",
+  "short_name": "AI Trail Game",
+  "description": "Students weigh AI scenarios and hold up a card. One phone scans the whole room.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef7ff",
+  "theme_color": "#0e2a5a",
+  "categories": ["education"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan the room", "short_name": "Scan", "url": "./scan.html", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Classroom display", "short_name": "Display", "url": "./display.html", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Print cards", "short_name": "Cards", "url": "./cards.html", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

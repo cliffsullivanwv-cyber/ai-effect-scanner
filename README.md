@@ -87,6 +87,18 @@ A student who changes their mind can turn their card and be rescanned; the lates
 - Back-of-room cards read best when the phone is held steady for a second rather than swept quickly.
 - Screen glare or backlighting from windows makes codes harder to read.
 
+## The free app (iPhone, Android, computers)
+
+The site installs as an app straight from aitrailgame.com, with no app store:
+
+- **iPhone/iPad:** open the site in Safari → Share → **Add to Home Screen**.
+- **Android:** open the site in Chrome → ⋮ menu → **Install app**.
+- **Computer:** Chrome or Edge → install icon in the address bar.
+
+The home page shows the right steps for each device. Installed, it opens full screen with Gus's icon, and every page opens offline (live sync between phone and screen still needs the internet).
+
+Files: `manifest.webmanifest` (name, icon, colors), `sw.js` (offline copies), `lib/app.js` (install box), icons in `img/`. Pages and scenarios update automatically when online. If you replace a picture or font, change `VERSION` at the top of `sw.js` so installed apps fetch the new one.
+
 ## Look and feel
 
 The site uses the Gus the Trailbot theme. Gus's poses are in `img/` (cut from the Gus character sheet). The fonts (Lilita One and Nunito, SIL Open Font License) are in `lib/fonts/`, so they load even where Google Fonts is blocked.
