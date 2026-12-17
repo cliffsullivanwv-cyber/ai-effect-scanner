@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WV AI Trail Guide</title>
+<meta name="claude:search" content="A companion site for teachers on responsible AI use in schools. Visitors explore an interactive map of ten responsible-AI checkpoints, play scenario cards and rate each one Take the Trail, Approach with Caution or Risky Terrain, and download state AI guidance. Dark navy and gold trail-map look, like a park trail guide.">
+<link rel="canonical" href="https://aitrailgame.com/guide/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1840;--bg2:#13235a;--card:#182a66;--line:#2b3f82;--ink:#f3f5fb;--mute:#b7c1e0;--gold:#f6c343;--gold2:#ffd970;--trail:#3fbf8f;--caution:#f6c343;--risky:#ff6b5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:600}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+a{color:var(--gold2)}p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.solid,button.solid{background:var(--gold);color:#14203f;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.mute{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.preview{background:var(--gold);color:#14203f;font-size:14px;font-weight:500;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(12,24,64,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand img{width:36px;height:36px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);background:var(--card)}
+.aud{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.aud button{border:0;border-radius:0;min-height:38px;padding:6px 14px;font-size:14px}
+@media(max-width:700px){header{position:static}}
+.aud button[aria-pressed=true]{background:var(--gold);color:#14203f;font-weight:600}
+</style>
+<div class="preview">Preview of the WV AI Trail Guide. Not published yet.</div>
+<header><div class="wrap">
+  <a class="brand" href="#home"><img src="assets/cp10.png" alt="">WV AI Trail Guide</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#trail-map">Trail Map</a><a href="#play">Play</a><a href="#resources">Resources</a><a href="#facilitator">Facilitator</a><a href="../">← AI Trail Game</a>
+  </nav>
+  <div class="aud" role="group" aria-label="Checkpoint wording">
+    <button id="audT" aria-pressed="true">Teacher</button><button id="audS" aria-pressed="false">Student</button>
+  </div>
+</div></header>
+
+<main>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:48px}
+.hero img{width:100%;height:auto;display:block}
+.lead{font-size:19px;color:var(--mute);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:56px}
+.three a{display:block;background:var(--card);border-radius:16px;padding:22px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.three a:hover{border-color:var(--gold)}
+.three b{display:block;font-size:19px;margin-bottom:4px;color:var(--gold2)}
+.judg{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;font-weight:600;color:#14203f}
+.c-trail{background:var(--trail)}.c-caution{background:var(--caution)}.c-risky{background:var(--risky)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-block:28px}.three{grid-template-columns:1fr}}
+</style>
+<section id="v-home" class="view">
+  <div class="wrap hero">
+    <div>
+      <h1>WV AI Trail Guide</h1>
+      <p class="lead">Ten checkpoints for using AI responsibly in West Virginia classrooms, each grounded in the WVDE AI guidance. Explore the map, practice with scenario cards, and download the guidance itself.</p>
+      <div class="judg"><span class="chip c-trail">Take the Trail</span><span class="chip c-caution">Approach with Caution</span><span class="chip c-risky">Risky Terrain</span></div>
+      <div class="cta"><a class="btn solid" href="#trail-map">Explore the 10 checkpoints</a><a class="btn" href="#play">Practice a round</a></div>
+      <p class="small mute" style="margin-top:16px">A companion to <a href="https://aitrailgame.com" rel="noopener">The AI Trail Game</a>, the discussion game for educators.</p>
+    </div>
+    <img src="assets/map.png" alt="Map of West Virginia traced as a gold trail, with checkpoint signs along it">
+  </div>
+  <div class="wrap three">
+    <a href="#trail-map"><b>Trail Map</b>Ten checkpoints for using AI responsibly, each linked to the page of state guidance behind it.</a>
+    <a href="#play"><b>Play</b>Draw a scenario, pick a judgment, then reveal the trail notes and stamp your passport.</a>
+    <a href="#resources"><b>Resources</b>Download the WVDE AI guidance (v1.2, March 2025) and jump to the sections teachers use most.</a>
+  </div>
+</section>
+
+<!-- TRAIL MAP -->
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:36px 56px;align-items:start}
+.map{position:relative}
+.map img.base{width:100%;display:block}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{position:absolute;width:10.5%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none;min-height:0}
+.pin img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 3px #0c1840;transition:transform .15s}
+.pin span{position:absolute;right:-4px;top:-4px;background:var(--gold);color:#14203f;font-size:13px;font-weight:700;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.pin:hover img,.pin[aria-pressed=true] img{transform:scale(1.12);box-shadow:0 0 0 4px var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel .top{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.panel .top img{width:72px;height:72px}
+.panel .num{color:var(--gold2);font-weight:600;font-size:14px}
+.panel .ex{background:var(--bg2);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:14px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.links a{font-size:14px;background:var(--bg2);padding:8px 12px;border-radius:999px;text-decoration:none;border:1px solid var(--line)}
+.related button{font-size:14px;min-height:40px;padding:6px 14px;margin:0 6px 6px 0}
+.cplist{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cplist button{width:100%;border:1px solid var(--line);border-radius:12px;justify-content:flex-start;text-align:left;font-size:15px;padding:6px 10px}
+.cplist img{width:34px;height:34px}
+.cplist button[aria-pressed=true]{border-color:var(--gold);background:var(--bg2)}
+@media(max-width:860px){.mapgrid{grid-template-columns:1fr}}
+</style>
+<section id="v-trail-map" class="view" hidden>
+  <div class="wrap mapgrid">
+    <div>
+      <h2>Teachers' AI Trail Map</h2>
+      <p class="mute">Choose a checkpoint on the map or in the list to see what it means, where it comes from in the guidance, and which scenario cards test it.</p>
+      <div class="map" id="map">
+        <img class="base" src="assets/map.png" alt="">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="route" fill="none" stroke="#f6c343" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>
+      </div>
+      <ul class="cplist" id="cplist"></ul>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:32px 56px;align-items:start}
+.card{background:#f7f3e8;color:#1b2340;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:6px solid #c89a52}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#5b6380;margin-bottom:8px}
+.card h3{font-size:26px}
+.card p{font-size:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;min-height:44px}
+.tags img{width:44px;height:44px}
+.tags .hid{font-size:14px;color:#5b6380;align-self:center}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.jbtn{flex:1 1 180px;justify-content:center;border-width:2px;font-weight:600}
+.jbtn[data-k=trail]{border-color:var(--trail)}.jbtn[data-k=caution]{border-color:var(--caution)}.jbtn[data-k=risky]{border-color:var(--risky)}
+.jbtn[aria-pressed=true][data-k=trail]{background:var(--trail);color:#14203f}
+.jbtn[aria-pressed=true][data-k=caution]{background:var(--caution);color:#14203f}
+.jbtn[aria-pressed=true][data-k=risky]{background:var(--risky);color:#14203f}
+.notes{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);margin-top:16px}
+.note{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.note:first-of-type{border-top:0}
+.note img{width:56px;height:56px}
+.side>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1}
+.player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.player .pts{font-size:22px;font-weight:700;color:var(--gold2);margin-left:8px}
+.player .acts{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.player .acts button{font-size:13px;min-height:36px;padding:4px 12px}
+.passport{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.passport div{text-align:center;font-size:11px;color:var(--mute)}
+.passport img{width:100%;aspect-ratio:1;filter:grayscale(1) brightness(.45);transition:filter .3s}
+.passport .on img{filter:none}
+.passport .on{color:var(--ink)}
+.toggle{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.summary{background:var(--bg2);border:2px solid var(--gold);border-radius:18px;padding:22px;margin-top:16px}
+@media(max-width:900px){.play{grid-template-columns:1fr}}
+</style>
+<section id="v-play" class="view" hidden>
+  <div class="wrap play">
+    <div>
+      <h2>Play a round</h2>
+      <p class="mute">Read the card aloud, discuss, then the group picks one judgment. There's no single right answer: points go to the strongest reasoning.</p>
+      <div class="card" id="card"></div>
+      <p class="small mute" style="margin-top:8px">Sample scenario cards written for this preview. Your printed deck's cards drop into the same data file.</p>
+      <div class="steps" id="judgments"></div>
+      <div class="row"><button class="solid" id="reveal" disabled>Reveal trail notes</button><button id="next">Draw next card</button><button id="endTrip">End the hike</button></div>
+      <div id="notes"></div>
+      <div id="summary"></div>
+    </div>
+    <div class="side">
+      <div>
+        <h3>Hikers</h3>
+        <form class="row" id="addForm"><input type="text" id="pname" placeholder="Player or team name" aria-label="Player or team name"><button type="submit">Add</button></form>
+        <div id="players"></div>
+        <p class="small mute" style="margin:10px 0 0">+2 for the strongest reasoning each round. +1 for naming a checkpoint that applies.</p>
+      </div>
+      <div>
+        <h3>Trail passport</h3>
+        <p class="small mute">Each checkpoint gets stamped when a revealed card covers it.</p>
+        <div class="passport" id="passport"></div>
+      </div>
+      <div>
+        <label class="toggle"><input type="checkbox" id="showTags"> Show checkpoint signs before discussion</label>
+        <p class="small mute" style="margin:0">Off: players find the checkpoints themselves, and the signs appear at the reveal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<style>
+.res{padding-block:36px 56px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;align-items:center;margin:20px 0 36px}
+.doc{width:120px;aspect-ratio:8.5/11;background:#f7f3e8;border-radius:6px;color:#14203f;padding:12px;font-size:11px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px 6px 0 var(--gold)}
+.doc b{font-size:22px;color:#13235a}
+.facts{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 14px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);display:block;font-size:17px}
+.jump{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jump a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);height:100%}
+.jump a:hover{border-color:var(--gold)}
+.jump .pg{font-size:13px;color:var(--mute);text-align:center}
+.jump .pg b{display:block;font-size:24px;color:var(--gold2)}
+.jump span{font-size:14px;color:var(--mute)}
+.jump strong{display:block;font-size:16px}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.jump{grid-template-columns:1fr}}
+</style>
+<section id="v-resources" class="view" hidden>
+  <div class="wrap res">
+    <h2>Resources</h2>
+    <p class="mute">The ten checkpoints come from West Virginia's state guidance on AI in schools. Download the full document, or jump straight to a section.</p>
+    <div class="dl" id="dl"></div>
+    <h3>Jump to a section</h3>
+    <p class="small mute">Opens the PDF at that page.</p>
+    <ul class="jump" id="jump"></ul>
+  </div>
+</section>
+
+<!-- FACILITATOR -->
+<style>
+.fac{padding-block:36px 56px}
+.sheet{background:#fff;color:#1b2340;border-radius:12px;padding:28px;margin-top:16px}
+.sheet h3{color:#13235a}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th{text-align:left;border-bottom:2px solid #13235a;padding:8px 6px}
+.sheet td{border-bottom:1px solid #d9dceb;padding:10px 6px;vertical-align:top}
+.sheet td img{width:36px;height:36px;vertical-align:middle;margin-right:6px}
+.sheet .foot{font-size:12px;color:#5b6380;margin-top:14px}
+@media print{.preview,header,.fac>.wrap>p,.fac .noprint{display:none!important}body{background:#fff}.view:not(#v-facilitator){display:none!important}#v-facilitator{display:block!important}.sheet{padding:0}}
+</style>
+<section id="v-facilitator" class="view" hidden>
+  <div class="wrap fac">
+    <h2>Facilitator sheet</h2>
+    <p class="mute">A one-page leave-behind for trainers: each checkpoint, what it means, where it lives in the guidance, and which cards practice it.</p>
+    <div class="noprint row" id="printRow"></div>
+    <div class="sheet">
+      <h3>AI Trail Checkpoints: facilitator quick reference</h3>
+      <table class="stack"><thead><tr><th>Checkpoint</th><th>What it means</th><th>Guidance pages</th><th>Practice cards</th></tr></thead><tbody id="facRows"></tbody></table>
+      <p class="foot" id="facFoot"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>WV AI Trail Guide · a WVDE Digital Science &amp; AI Initiative resource · companion to <a href="https://aitrailgame.com" rel="noopener">The AI Trail Game</a></span>
+  <span>Checkpoints based on WVDE AI Guidance v1.2, shared under CC BY-NC-SA 4.0</span>
+</div></footer>
+
+<script src="data/trail-data.js"></script>
+<script>
+{
+const T = window.TRAIL, CP = T.checkpoints, SC = T.scenarios, G = T.guide;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pdf = p => `${G.file}#page=${p}`;
+const cp = n => CP.find(c => c.n === n);
+
+let S = { aud: 'teacher', sel: 1, deck: [], i: 0, judg: null, revealed: false, players: [], stamps: [], showTags: false, ended: false, log: [] };
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const words = c => S.aud === 'teacher' ? c.teacher : c.student;
+
+/* ---------- routing ---------- */
+const views = ['home', 'trail-map', 'play', 'resources', 'facilitator'];
+function route(){
+  const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  views.forEach(x => $('v-' + x).hidden = x !== v);
+  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+/* ---------- audience ---------- */
+function setAud(a){ S.aud = a; $('audT').setAttribute('aria-pressed', a === 'teacher'); $('audS').setAttribute('aria-pressed', a === 'student'); renderAll(); }
+$('audT').onclick = () => setAud('teacher'); $('audS').onclick = () => setAud('student');
+
+/* ---------- trail map ---------- */
+function renderMap(){
+  const m = $('map');
+  m.querySelectorAll('.pin').forEach(p => p.remove());
+  $('route').setAttribute('points', CP.map(c => c.map.join(',')).join(' '));
+  CP.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'pin'; b.style.left = c.map[0] + '%'; b.style.top = c.map[1] + '%';
+    b.setAttribute('aria-label', `Checkpoint ${c.n}: ${c.name}`);
+    b.setAttribute('aria-pressed', S.sel === c.n);
+    b.innerHTML = `<img src="${c.icon}" alt=""><span>${c.n}</span>`;
+    b.onclick = () => { S.sel = c.n; renderMap(); };
+    m.appendChild(b);
+  });
+  $('cplist').innerHTML = CP.map(c => `<li><button data-n="${c.n}" aria-pressed="${S.sel === c.n}"><img src="${c.icon}" alt="">${c.n}. ${esc(c.name)}</button></li>`).join('');
+  $('cplist').querySelectorAll('button').forEach(b => b.onclick = () => { S.sel = +b.dataset.n; renderMap(); if (innerWidth < 860) $('panel').scrollIntoView({behavior:'smooth'}); });
+  const c = cp(S.sel), rel = SC.filter(s => s.tags.includes(c.n));
+  $('panel').innerHTML = `
+    <div class="top"><img src="${c.icon}" alt=""><div><div class="num">Checkpoint ${c.n} of 10</div><h2 style="margin:0">${esc(c.name)}</h2></div></div>
+    <p style="font-size:18px">${esc(words(c))}</p>
+    <div class="ex"><b>In the classroom:</b> ${esc(c.example)}</div>
+    <h3>From the WVDE guidance</h3>
+    <div class="links">${c.guide.map(g => `<a href="${pdf(g.page)}" target="_blank" rel="noopener">${esc(g.label)} · p. ${g.page}</a>`).join('')}</div>
+    <h3>Cards that test this checkpoint</h3>
+    <div class="related">${rel.map(s => `<button data-s="${s.id}">${esc(s.title)}</button>`).join('') || '<span class="mute">None yet.</span>'}</div>`;
+  $('panel').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { playCard(b.dataset.s); location.hash = 'play'; });
+}
+
+/* ---------- game ---------- */
+function newDeck(){ S.deck = shuffle(SC.map(s => s.id)); S.i = 0; }
+function cur(){ return SC.find(s => s.id === S.deck[S.i]); }
+function playCard(id){
+  let k = S.deck.indexOf(id);
+  if (k < 0){ newDeck(); k = S.deck.indexOf(id); }
+  [S.deck[S.i], S.deck[k]] = [S.deck[k], S.deck[S.i]];
+  S.judg = null; S.revealed = false; S.ended = false; renderPlay();
+}
+function renderPlay(){
+  const s = cur(), show = S.showTags || S.revealed;
+  $('card').innerHTML = `
+    <div class="meta"><span>Scenario card</span><span>Card ${S.i + 1} of ${S.deck.length}</span></div>
+    <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+    <div class="tags">${show ? s.tags.map(n => `<img src="${cp(n).icon}" alt="Checkpoint ${n}: ${esc(cp(n).name)}" title="${n}. ${esc(cp(n).name)}">`).join('') : '<span class="hid">Checkpoint signs are hidden until the reveal. Which ones do you see?</span>'}</div>`;
+  $('judgments').innerHTML = T.judgments.map(j => `<button class="jbtn" data-k="${j.key}" aria-pressed="${S.judg === j.key}" title="${esc(j.hint)}">${esc(j.name)}</button>`).join('');
+  $('judgments').querySelectorAll('button').forEach(b => b.onclick = () => { S.judg = b.dataset.k; renderPlay(); });
+  $('reveal').disabled = !S.judg || S.revealed;
+  $('notes').innerHTML = S.revealed ? `<div class="notes">
+      <h3>Trail notes</h3>
+      <p class="mute small">Your group chose <b style="color:var(--ink)">${esc(T.judgments.find(j => j.key === S.judg).name)}</b>. These checkpoints are on this card's trail. Weigh them against your reasoning; there's no answer key.</p>
+      ${s.tags.map(n => { const c = cp(n); return `<div class="note"><img src="${c.icon}" alt=""><div><b>${n}. ${esc(c.name)}</b><br>${esc(s.notes[n])}<br><span class="small">${c.guide.map(g => `<a href="${pdf(g.page)}" target="_blank" rel="noopener">${esc(g.label)}, p. ${g.page}</a>`).join(' · ')}</span></div></div>`; }).join('')}
+    </div>` : '';
+  renderPlayers(); renderPassport(); renderSummary();
+}
+$('reveal').onclick = () => {
+  const s = cur(); S.revealed = true;
+  s.tags.forEach(n => { if (!S.stamps.includes(n)) S.stamps.push(n); });
+  S.log.push({ id: s.id, judg: S.judg });
+  renderPlay();
+};
+$('next').onclick = () => { S.i++; if (S.i >= S.deck.length) newDeck(); S.judg = null; S.revealed = false; S.ended = false; renderPlay(); };
+$('endTrip').onclick = () => { S.ended = true; renderPlay(); $('summary').scrollIntoView({behavior:'smooth'}); };
+$('showTags').onchange = e => { S.showTags = e.target.checked; renderPlay(); };
+
+function renderPlayers(){
+  $('players').innerHTML = S.players.length ? S.players.map((p, i) => `<div class="player"><span>${esc(p.name)}<span class="pts">${p.pts}</span></span>
+    <button aria-label="Remove ${esc(p.name)}" data-rm="${i}" style="min-height:36px;padding:4px 12px;font-size:13px">Remove</button>
+    <div class="acts"><button data-a="${i}" data-v="2">+2 Reasoning</button><button data-a="${i}" data-v="1">+1 Checkpoint</button><button data-a="${i}" data-v="-1" aria-label="Take one point from ${esc(p.name)}">−1</button></div></div>`).join('')
+    : '<p class="small mute" style="margin:10px 0 0">Add players or teams to keep score.</p>';
+  $('players').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const p = S.players[+b.dataset.a]; p.pts = Math.max(0, p.pts + +b.dataset.v); renderPlayers(); });
+  $('players').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.players.splice(+b.dataset.rm, 1); renderPlayers(); });
+}
+$('addForm').onsubmit = e => { e.preventDefault(); const n = $('pname').value.trim(); if (n){ S.players.push({ name: n, pts: 0 }); $('pname').value = ''; renderPlayers(); } };
+
+function renderPassport(){
+  $('passport').innerHTML = CP.map(c => `<div class="${S.stamps.includes(c.n) ? 'on' : ''}"><img src="${c.icon}" alt="${c.n}. ${esc(c.name)}${S.stamps.includes(c.n) ? ', stamped' : ', not yet'}">${c.n}</div>`).join('');
+}
+function renderSummary(){
+  if (!S.ended){ $('summary').innerHTML = ''; return; }
+  const miss = CP.filter(c => !S.stamps.includes(c.n)), top = S.players.slice().sort((a, b) => b.pts - a.pts)[0];
+  $('summary').innerHTML = `<div class="summary">
+    <h3>End of the hike</h3>
+    <p>${S.log.length} card${S.log.length === 1 ? '' : 's'} discussed · ${S.stamps.length} of 10 checkpoints stamped${top && top.pts ? ` · Trail leader: <b>${esc(top.name)}</b> (${top.pts})` : ''}</p>
+    ${miss.length ? `<p><b>Not visited yet.</b> Good follow-up conversations:</p><div class="related">${miss.map(c => `<button data-cp="${c.n}">${c.n}. ${esc(c.name)}</button>`).join('')}</div>` : '<p><b>Every checkpoint stamped.</b> Your group covered the whole trail.</p>'}
+    <div class="row" style="margin-top:12px"><button class="solid" id="restart">Start a new hike</button></div></div>`;
+  $('summary').querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { S.sel = +b.dataset.cp; renderMap(); location.hash = 'trail-map'; });
+  $('restart').onclick = () => { S.stamps = []; S.log = []; S.players.forEach(p => p.pts = 0); newDeck(); S.judg = null; S.revealed = false; S.ended = false; renderPlay(); scrollTo(0, 0); };
+}
+
+/* ---------- resources ---------- */
+function renderResources(){
+  $('dl').innerHTML = `
+    <div class="doc"><span>WVDE</span><span>Guidance for the Use of AI in West Virginia Schools</span><b>v${G.version}</b></div>
+    <div>
+      <h3 style="font-size:24px">${esc(G.title)}</h3>
+      <div class="facts"><span><b>Version ${G.version}</b>${G.date}</span><span><b>${G.pages} pages</b>PDF, ${G.sizeMB} MB</span><span><b>${G.license}</b>Free to share, with credit</span></div>
+      <div class="row"><a class="btn solid" href="${G.file}" download>Download the guidance (PDF)</a><a class="btn" href="${G.file}" target="_blank" rel="noopener">Open in browser</a></div>
+      <p class="small mute" style="margin:12px 0 0">Always check <a href="${G.official}" rel="noopener">wvde.us/ai-guidance</a> for the newest version. The guidance is updated as AI and policy change.</p>
+    </div>`;
+  $('jump').innerHTML = T.sections.map(s => `<li><a href="${pdf(s.page)}" target="_blank" rel="noopener"><span class="pg">page<b>${s.page}</b></span><div><strong>${esc(s.name)}</strong><span>${esc(s.about)}</span></div></a></li>`).join('');
+}
+
+/* ---------- facilitator ---------- */
+function renderFac(){
+  $('facRows').innerHTML = CP.map(c => `<tr><td><img src="${c.icon}" alt=""><b>${c.n}. ${esc(c.name)}</b></td><td>${esc(words(c))}</td><td>${c.guide.map(g => `p. ${g.page} ${esc(g.label)}`).join('<br>')}</td><td>${SC.filter(s => s.tags.includes(c.n)).map(s => esc(s.title)).join(', ')}</td></tr>`).join('');
+  $('facFoot').textContent = `Source: ${G.title}, version ${G.version} (${G.date}). ${G.official} · ${G.license}`;
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  $('printRow').innerHTML = framed ? '<p class="small mute">On the live site, a Print button here prints just this sheet.</p>' : '<button class="solid" id="printBtn">Print this sheet</button>';
+  if (!framed) $('printBtn').onclick = () => { try { print(); } catch (e) {} };
+}
+
+function renderAll(){ renderMap(); renderPlay(); renderFac(); }
+
+/* ---------- boot, keeping game state across page reloads ---------- */
+function start(d){
+  if (d && d.deck && d.deck.length) S = Object.assign(S, d); else newDeck();
+  $('showTags').checked = S.showTags;
+  $('audT').setAttribute('aria-pressed', S.aud === 'teacher'); $('audS').setAttribute('aria-pressed', S.aud === 'student');
+  route(); renderResources(); renderAll();
+}
+window.claude?.hot?.snapshot(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
