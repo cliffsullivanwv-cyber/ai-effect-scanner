@@ -104,6 +104,29 @@
   .getapp button { margin-top: .8em; }
   @media (max-width: 560px) { .getapp { grid-template-columns: 1fr; text-align: left; } .getapp img.appicon { width: 72px; height: 72px; } }
 
+  /* ---------- WV AI Trail Guide ---------- */
+  .guide {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center;
+    background: #fff; border: 2.5px solid var(--navy); border-radius: var(--radius);
+    padding: 20px 24px; box-shadow: 0 5px 0 rgba(14,42,90,.12);
+  }
+  .guide img { width: 84px; height: 84px; display: block; border-radius: 50%; box-shadow: 0 0 0 4px var(--gold); }
+  .guide .where { font: 900 .75rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
+  .guide h2 { font-size: 1.6rem; color: var(--navy); margin: .1em 0 .2em; }
+  .guide p { margin: 0; color: var(--muted); line-height: 1.5; }
+  .guide-btn {
+    display: inline-block; white-space: nowrap; text-decoration: none; font: 800 1.05rem var(--body);
+    background: var(--gold); color: var(--navy); border: 2.5px solid var(--navy); border-radius: 999px;
+    padding: .7em 1.4em; box-shadow: 0 4px 0 var(--navy); transition: transform .15s, box-shadow .15s;
+  }
+  .guide-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--navy); }
+  .guide-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .guide { grid-template-columns: auto 1fr; }
+    .guide .guide-btn { grid-column: 1 / -1; justify-self: start; }
+  }
+  @media (max-width: 420px) { .guide { grid-template-columns: 1fr; } .guide img { width: 64px; height: 64px; } }
+
   footer { text-align: center; color: var(--muted); padding: 0 16px 32px; font-size: .95rem; }
 
   @media (max-width: 760px) {
@@ -204,6 +227,16 @@
       <p class="mode" id="mode"></p>
     </div>
     <img src="img/gus-think.webp" alt="Gus thinking it over" width="251" height="376">
+  </section>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <img src="guide/assets/cp10.png" alt="" width="160" height="160">
+    <div>
+      <span class="where">For teachers</span>
+      <h2 id="guideTitle">WV AI Trail Guide</h2>
+      <p>Explore the 10 AI Trail Checkpoints, practice with scenario cards, and download the WVDE AI guidance.</p>
+    </div>
+    <a class="guide-btn" href="guide/">Open the Trail Guide</a>
   </section>
 </main>
 
