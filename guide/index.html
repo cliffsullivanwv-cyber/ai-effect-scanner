@@ -39,7 +39,6 @@ nav a[aria-current=page]{color:var(--ink);background:var(--card)}
 @media(max-width:700px){header{position:static}}
 .aud button[aria-pressed=true]{background:var(--gold);color:#14203f;font-weight:600}
 </style>
-<div class="preview">Preview of the WV AI Trail Guide. Not published yet.</div>
 <header><div class="wrap">
   <a class="brand" href="#home"><img src="assets/cp10.png" alt="">WV AI Trail Guide</a>
   <nav aria-label="Main">
@@ -76,7 +75,10 @@ nav a[aria-current=page]{color:var(--ink);background:var(--card)}
       <div class="cta"><a class="btn solid" href="#trail-map">Explore the 10 checkpoints</a><a class="btn" href="#play">Practice a round</a></div>
       <p class="small mute" style="margin-top:16px">A companion to <a href="https://aitrailgame.com" rel="noopener">The AI Trail Game</a>, the discussion game for educators.</p>
     </div>
-    <img src="assets/map.png" alt="Map of West Virginia traced as a gold trail, with checkpoint signs along it">
+    <div class="map" id="homeMap" role="group" aria-label="Map of West Virginia traced as a gold trail with all 10 checkpoint signs">
+      <img class="base" src="assets/map.png" alt="">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="route" fill="none" stroke="#f6c343" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>
+    </div>
   </div>
   <div class="wrap three">
     <a href="#trail-map"><b>Trail Map</b>Ten checkpoints for using AI responsibly, each linked to the page of state guidance behind it.</a>
@@ -116,7 +118,7 @@ nav a[aria-current=page]{color:var(--ink);background:var(--card)}
       <p class="mute">Choose a checkpoint on the map or in the list to see what it means, where it comes from in the guidance, and which scenario cards test it.</p>
       <div class="map" id="map">
         <img class="base" src="assets/map.png" alt="">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="route" fill="none" stroke="#f6c343" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="route" fill="none" stroke="#f6c343" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>
       </div>
       <ul class="cplist" id="cplist"></ul>
     </div>
@@ -284,19 +286,21 @@ function setAud(a){ S.aud = a; $('audT').setAttribute('aria-pressed', a === 'tea
 $('audT').onclick = () => setAud('teacher'); $('audS').onclick = () => setAud('student');
 
 /* ---------- trail map ---------- */
-function renderMap(){
-  const m = $('map');
+function pins(m, home){
   m.querySelectorAll('.pin').forEach(p => p.remove());
-  $('route').setAttribute('points', CP.map(c => c.map.join(',')).join(' '));
+  m.querySelector('.route').setAttribute('points', CP.map(c => c.map.join(',')).join(' '));
   CP.forEach(c => {
     const b = document.createElement('button');
     b.className = 'pin'; b.style.left = c.map[0] + '%'; b.style.top = c.map[1] + '%';
-    b.setAttribute('aria-label', `Checkpoint ${c.n}: ${c.name}`);
-    b.setAttribute('aria-pressed', S.sel === c.n);
+    b.setAttribute('aria-label', `Checkpoint ${c.n}: ${c.name}` + (home ? ', open on the Trail Map' : ''));
+    if (!home) b.setAttribute('aria-pressed', S.sel === c.n);
     b.innerHTML = `<img src="${c.icon}" alt=""><span>${c.n}</span>`;
-    b.onclick = () => { S.sel = c.n; renderMap(); };
+    b.onclick = () => { S.sel = c.n; renderMap(); if (home) location.hash = 'trail-map'; };
     m.appendChild(b);
   });
+}
+function renderMap(){
+  pins($('map'), false); pins($('homeMap'), true);
   $('cplist').innerHTML = CP.map(c => `<li><button data-n="${c.n}" aria-pressed="${S.sel === c.n}"><img src="${c.icon}" alt="">${c.n}. ${esc(c.name)}</button></li>`).join('');
   $('cplist').querySelectorAll('button').forEach(b => b.onclick = () => { S.sel = +b.dataset.n; renderMap(); if (innerWidth < 860) $('panel').scrollIntoView({behavior:'smooth'}); });
   const c = cp(S.sel), rel = SC.filter(s => s.tags.includes(c.n));
